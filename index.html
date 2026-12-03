@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moda Trend · Tienda de ropa y calzado</title>
+  <meta name="description"
+    content="Moda Trend: camisas, pantalones y zapatos con estilo. Compra en línea, descuentos cada semana y envío a todo el país.">
+  <meta name="theme-color" content="#121212">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Georgia' font-weight='700' text-anchor='middle' fill='%23ff7a2f'%3EMT%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="promo-bar" id="promoBar" hidden><span id="promoText"></span></div>
+
+  <div class="offline" id="offline" hidden>⚠️ El servidor no está encendido: estás viendo el catálogo de muestra. Para
+    comprar, ejecuta <b>run.bat</b> y abre <b>http://localhost:8080</b></div>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-in">
+      <a href="#inicio" class="logo" aria-label="Moda Trend, inicio"><span class="logo-mark">MT</span><span
+          class="logo-text">Moda<b>Trend</b></span></a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#" id="navTrack">Mi pedido</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="cartBtn" aria-label="Abrir carrito">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6" />
+            <path d="M8 11h11M9 14h9" />
+            <circle cx="10" cy="20" r="1" />
+            <circle cx="18" cy="20" r="1" />
+          </svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="img/ropa1.webp">
+        <source src="img/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-in">
+        <p class="eyebrow">Nueva colección · Envíos a todo el país</p>
+        <h1>No pierdas tu oportunidad de ser <em>diferente</em></h1>
+        <p class="lead">Camisas, pantalones y calzado con diseño urbano y precios justos. Elige tu talla, arma tu
+          carrito y recibe en casa.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#catalogo">Ver catálogo</a>
+          <a class="btn btn-ghost" href="#ofertas">Ofertas de la semana</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>3</b><span>categorías</span></li>
+          <li><b id="statProd">14</b><span>productos</span></li>
+          <li><b>25%</b><span>dto. los domingos</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="section wrap">
+      <div class="section-head">
+        <p class="eyebrow dark">Compra por categoría</p>
+        <h2>Encuentra tu estilo</h2>
+      </div>
+      <div class="cats">
+        <a href="#catalogo" class="cat" data-cat="camisas"><img src="img/ropa1.webp" alt="" loading="lazy">
+          <div>
+            <h3>Camisas y buzos</h3><span>Ver colección →</span>
+          </div>
+        </a>
+        <a href="#catalogo" class="cat" data-cat="pantalones"><img src="img/pantalonesweb.jpg" alt="" loading="lazy">
+          <div>
+            <h3>Pantalones</h3><span>Ver colección →</span>
+          </div>
+        </a>
+        <a href="#catalogo" class="cat" data-cat="zapatos"><img src="img/zapatos1.1.jpg" alt="" loading="lazy">
+          <div>
+            <h3>Calzado</h3><span>Ver colección →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="section wrap" id="catalogo">
+      <div class="section-head">
+        <p class="eyebrow dark">Catálogo</p>
+        <h2>Toda la tienda en un solo lugar</h2>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="chips" role="tablist" aria-label="Categorías">
+          <button class="chip active" data-cat="todos">Todos</button>
+          <button class="chip" data-cat="camisas">Camisas y buzos</button>
+          <button class="chip" data-cat="pantalones">Pantalones</button>
+          <button class="chip" data-cat="zapatos">Calzado</button>
+        </div>
+        <div class="tools">
+          <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg><input id="search" type="search" placeholder="Buscar producto…" aria-label="Buscar producto"></label>
+          <select id="sort" aria-label="Ordenar">
+            <option value="destacados">Destacados</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="nombre">Nombre A–Z</option>
+          </select>
+        </div>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="grid" id="grid">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+      <div class="empty" id="empty" hidden>
+        <p>No encontramos productos con esos filtros.</p><button class="btn btn-dark" id="clearFilters">Limpiar
+          filtros</button>
+      </div>
+    </section>
+
+    <!-- OFERTAS -->
+    <section class="offers" id="ofertas">
+      <div class="wrap">
+        <div class="section-head light">
+          <p class="eyebrow">Ofertas de la semana</p>
+          <h2>Un descuento distinto cada día</h2>
+        </div>
+        <div class="offer-grid" id="offerGrid"></div>
+        <p class="offer-note">Los descuentos se aplican automáticamente en tu carrito el día de la promoción.</p>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="section wrap">
+      <div class="benefits">
+        <div class="benefit"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" />
+            <circle cx="7" cy="17.5" r="1.8" />
+            <circle cx="17" cy="17.5" r="1.8" />
+          </svg>
+          <h3>Envío gratis</h3>
+          <p>En compras desde <span id="freeShip">$200.000</span>. Si no, solo <span id="shipCost">$9.900</span>.</p>
+        </div>
+        <div class="benefit"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="18" height="12" rx="2" />
+            <path d="M3 10h18M7 15h3" />
+          </svg>
+          <h3>Paga como prefieras</h3>
+          <p>Contraentrega, transferencia o Nequi / Daviplata.</p>
+        </div>
+        <div class="benefit"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z" />
+          </svg>
+          <h3>Atención por WhatsApp</h3>
+          <p>Resolvemos tus dudas de tallas y pedidos al instante.</p>
+        </div>
+        <div class="benefit"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" />
+          </svg>
+          <h3>Seguimiento de pedido</h3>
+          <p>Consulta el estado de tu compra con tu número de pedido.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="banner">
+      <img src="img/ropa2.webp" alt="" loading="lazy">
+      <div class="banner-in">
+        <h2>Mejorar tu estilo es nuestra tarea</h2><a class="btn btn-primary" href="#catalogo">Comprar ahora</a>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section wrap" id="contacto">
+      <div class="section-head">
+        <p class="eyebrow dark">Contacto</p>
+        <h2>Hablemos</h2>
+      </div>
+      <div class="contact">
+        <div class="contact-info">
+          <ul class="info-list">
+            <li><span>Teléfono / WhatsApp</span><a href="https://wa.me/573107278198" target="_blank" rel="noopener">310
+                727 8198</a></li>
+            <li><span>Instagram</span><b>@ModaTrend07</b></li>
+            <li><span>Facebook</span><b>Tienda Moda Trend</b></li>
+            <li><span>Ubicación</span><b>Calle 37C #4C-21, Barrio 20 de Enero</b></li>
+          </ul>
+          <iframe title="Mapa de ubicación" src="https://www.google.com/maps?q=Calle+37C+%234C-21&output=embed"
+            loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="contact-forms">
+          <form id="contactForm" class="card-form" novalidate>
+            <h3>Envíanos un mensaje</h3>
+            <label>Nombre<input name="nombre" required maxlength="80" autocomplete="name"></label>
+            <label>Teléfono o correo<input name="contacto" required maxlength="100" autocomplete="email"></label>
+            <label>Mensaje<textarea name="mensaje" rows="4" required maxlength="1500"></textarea></label>
+            <button class="btn btn-dark" type="submit">Enviar mensaje</button>
+            <p class="form-msg" id="contactMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div><span class="logo-text light">Moda<b>Trend</b></span>
+        <p>Mejorar tu estilo es nuestra tarea.</p>
+      </div>
+      <div class="footer-links"><a href="#catalogo">Catálogo</a><a href="#ofertas">Ofertas</a><a
+          href="#contacto">Contacto</a><a href="#" id="footTrack">Mi pedido</a></div>
+      <p class="copy">© <span id="year"></span> Moda Trend. Todos los derechos reservados. · <a
+          href="admin.html">Administración</a></p>
+    </div>
+  </footer>
+
+  <a class="wa-float"
+    href="https://wa.me/573107278198?text=Hola%20Moda%20Trend%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank"
+    rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="#fff">
+      <path
+        d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.6 2.7 2.7 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z" />
+    </svg>
+  </a>
+
+  <!-- Overlay + Carrito -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Tu carrito</h2><button class="icon-btn" data-close aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+
+  <!-- Modal genérico -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="js/respaldo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

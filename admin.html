@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Administración · Moda Trend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="adm">
+  <section class="login" id="login">
+    <form class="card-form" id="loginForm">
+      <span class="logo-mark" style="margin:0 auto">MT</span>
+      <h3 style="text-align:center">Panel de administración</h3>
+      <label>Contraseña<input type="password" name="password" required autofocus
+          autocomplete="current-password"></label>
+      <button class="btn btn-dark" type="submit">Entrar</button>
+      <p class="form-msg err" id="loginMsg" role="alert"></p>
+      <a href="/" style="text-align:center;font-size:.9rem">← Volver a la tienda</a>
+    </form>
+  </section>
+
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <a href="/" class="logo"><span class="logo-mark">MT</span><span
+          class="logo-text light">Moda<b>Trend</b></span></a>
+      <nav id="tabs">
+        <button data-tab="panel" class="on">Resumen</button>
+        <button data-tab="productos">Productos</button>
+        <button data-tab="pedidos">Pedidos <i class="dot" id="dotPed"></i></button>
+        <button data-tab="mensajes">Mensajes <i class="dot" id="dotMsg"></i></button>
+      </nav>
+      <div class="side-foot"><a href="/" target="_blank">Ver tienda ↗</a><button id="logout">Cerrar sesión</button>
+      </div>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+  <div class="toasts" id="toasts"></div>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>
